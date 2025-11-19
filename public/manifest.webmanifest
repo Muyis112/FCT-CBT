@@ -1,0 +1,10 @@
+{
+  "name": "FCTA-CBT TRAINING — 2025",
+  "short_name": "FCTA-CBT",
+  "description": "Offline CBT Training & Assessment System for FCTA (2025)",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fbff",
+  "theme_color": "#89CFF0",
+  "icons": []
+}

@@ -1,0 +1,24 @@
+appId: com.fcta.cbt
+productName: FCTA-CBT
+asar: false
+directories:
+  output: dist_electron
+files:
+  - electron/**
+  - package.json
+  - node_modules/**
+  - .next/**
+  - public/**
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  signingHashAlgorithms: []
+  # Ensure code signing is disabled in this environment
+  # (prevents winCodeSign download that requires symlink privilege)
+  sign: false
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true

@@ -1,0 +1,47 @@
+{
+  "name": "fcta-cbt",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "electron/main.js",
+  "scripts": {
+    "predev": "node -e \"try{require('fs').rmSync('.next',{recursive:true,force:true});}catch(e){}\"",
+    "dev": "next dev",
+    "dev:lan": "node node_modules/next/dist/bin/next dev -H 0.0.0.0 -p 3000",
+    "prebuild": "node -e \"try{require('fs').rmSync('.next',{recursive:true,force:true});}catch(e){}\"",
+    "build": "next build",
+    "start": "next start",
+    "start:lan": "node node_modules/next/dist/bin/next start -H 0.0.0.0 -p 3000",
+    "lint": "next lint",
+    "clean": "node -e \"try{require('fs').rmSync('.next',{recursive:true,force:true});}catch(e){}\"",
+    "desktop:build": "node node_modules/next/dist/bin/next build",
+    "desktop:serve": "node node_modules/next/dist/bin/next start -p 3210",
+    "desktop:serve:lan": "node node_modules/next/dist/bin/next start -H 0.0.0.0 -p 3210",
+    "desktop:dev": "node node_modules/next/dist/bin/next dev -p 3210 & node node_modules/electron/cli.js .",
+    "desktop:dev:lan": "node node_modules/next/dist/bin/next dev -H 0.0.0.0 -p 3210 & node node_modules/electron/cli.js .",
+    "desktop:package:win": "node node_modules/electron-builder/out/cli.js --win --x64",
+    "desktop:start": "powershell -NoLogo -NoProfile -Command \"$port=3210; $site='http://localhost:'+ $port + '/'; try{ Invoke-WebRequest -Uri $site -UseBasicParsing -TimeoutSec 2 | Out-Null; $serverUp=$true } catch { $serverUp=$false }; if(-not $serverUp){ Start-Process -FilePath node -ArgumentList 'node_modules/next/dist/bin/next','start','-p',$port }; Start-Process -FilePath 'dist_electron/win-unpacked/FCTA-CBT.exe'\""
+  },
+  "dependencies": {
+    "idb": "8.0.2",
+    "mammoth": "^1.11.0",
+    "next": "14.2.11",
+    "pdfjs-dist": "^5.4.296",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "20.12.12",
+    "@types/react": "18.2.45",
+    "@types/react-dom": "18.2.18",
+    "autoprefixer": "10.4.19",
+    "electron": "^28.3.3",
+    "electron-builder": "24",
+    "eslint": "8.57.0",
+    "eslint-config-next": "14.2.11",
+    "postcss": "8.4.35",
+    "tailwindcss": "3.4.13",
+    "typescript": "5.4.5"
+  }
+}

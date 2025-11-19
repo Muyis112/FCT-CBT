@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-blue: #89CFF0; /* FCTA light blue */
+}
+
+html, body {
+  height: 100%;
+  min-height: 100vh;
+}
+
+body {
+  color: #0b1736;
+  background-color: #f8fbff;
+}
+
+/* Simple utility classes */
+.brand-header {
+  background: var(--brand-blue);
+}
