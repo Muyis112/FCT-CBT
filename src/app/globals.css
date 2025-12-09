@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --brand-blue: #89CFF0; /* FCTA light blue */
+  --brand-blue: #B91C1C;
 }
 
 html, body {
@@ -13,7 +13,7 @@ html, body {
 
 body {
   color: #0b1736;
-  background-color: #f8fbff;
+  background-color: #ffffff;
 }
 
 /* Simple utility classes */

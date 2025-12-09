@@ -18,8 +18,7 @@ import { financialRegulations13to14 } from '@/lib/datasets/financial_regulations
 import { financialRegulations15to16 } from '@/lib/datasets/financial_regulations_15_16';
 import { generalKnowledgeCurrentAffairsGL12 } from '@/lib/datasets/general_knowledge_current_affairs_gl_12';
 import { recordMockAttempt } from '@/lib/db/attempts';
-import { incMockAttempts } from '@/lib/db/config';
-import { setSessionLock } from '@/lib/db/config';
+import { getMockAttemptsCounter, setMockAttemptsCounter, getMockCooldownUntil, setMockCooldownUntil } from '@/lib/db/config';
 import TraineeNameHeader from '@/components/TraineeNameHeader';
 import { saveResumeState, loadResumeState, type ResumeState } from '@/lib/db/resume';
 
@@ -34,6 +33,9 @@ function shuffle<T>(arr: T[]): void {
 
 export default function MockExamPage() {
   const canProceed = typeof window !== 'undefined' ? (sessionStorage.getItem('trainingCompleted') === 'true') : false;
+  const username = typeof window !== 'undefined' ? (sessionStorage.getItem('traineeName') || sessionStorage.getItem('currentUser') || 'anonymous') : 'anonymous';
+  const [cooldownUntil, setCooldownUntil] = React.useState<number>(0);
+  const [attemptsCount, setAttemptsCount] = React.useState<number>(0);
 
   const [departments, setDepartments] = React.useState<string[]>([]);
   const [questions, setQuestions] = React.useState<Question[]>([]);
@@ -49,7 +51,6 @@ export default function MockExamPage() {
   const [sessionQs, setSessionQs] = React.useState<Question[]>([]);
   const [currentIdx, setCurrentIdx] = React.useState<number>(0);
   const [selected, setSelected] = React.useState<string>('');
-  const [score, setScore] = React.useState<number>(0);
   const [startedAt, setStartedAt] = React.useState<number>(0);
   const [finished, setFinished] = React.useState<boolean>(false);
   const [attempts, setAttempts] = React.useState<Array<'blank' | 'attempted' | 'correct' | 'wrong'>>([]);
@@ -98,7 +99,18 @@ export default function MockExamPage() {
     return () => { cancelled = true; };
   }, [dept]);
 
-  const startExam = () => {
+  const startExam = async () => {
+    const now = Date.now();
+    const until = cooldownUntil || (await getMockCooldownUntil(username).catch(() => 0));
+    const count = attemptsCount || (await getMockAttemptsCounter(username).catch(() => 0));
+    if (count >= 5 && now < until) {
+      setFeedback(`You have reached 5 attempts. Please wait ${Math.ceil((until - now)/3600000)} hour(s).`);
+      return;
+    }
+    if (count >= 5 && now >= until) {
+      await setMockAttemptsCounter(username, 0).catch(() => {});
+      setAttemptsCount(0);
+    }
     const pool = (dept === 'ALL (Mixed)')
       ? questions.filter((q) => gl >= q.glMin && gl <= q.glMax)
       : questions.filter((q) => q.department === dept && gl >= q.glMin && gl <= q.glMax);
@@ -120,7 +132,6 @@ export default function MockExamPage() {
     setSessionQs(chosen);
     setCurrentIdx(0);
     setSelected('');
-    setScore(0);
     setFeedback('');
     setFinished(false);
     setStartedAt(Date.now());
@@ -132,40 +143,42 @@ export default function MockExamPage() {
   const submitAnswer = () => {
     const q = sessionQs[currentIdx];
     if (!q) return;
-    const isCorrect = selected.trim() === q.correct.trim();
-    if (isCorrect) {
-      setScore((s) => s + 1);
-      setFeedback('Correct ✅');
-    } else {
-      setFeedback(`Incorrect ❌. Correct: ${q.correct}`);
-    }
+    setFeedback('Answer recorded');
     setAttempts((prev) => {
       const next = prev.slice();
-      next[currentIdx] = isCorrect ? 'correct' : 'wrong';
+      next[currentIdx] = 'attempted';
       return next;
     });
   };
 
-  const nextQuestion = () => {
+  const nextQuestion = async () => {
     if (currentIdx + 1 >= sessionQs.length) {
       setFinished(true);
-      const username = typeof window !== 'undefined' ? (sessionStorage.getItem('traineeName') || 'anonymous') : 'anonymous';
-      // Record attempt and increment global mock attempts
+      // Compute score at the end
+      let totalCorrect = 0;
+      for (let i = 0; i < sessionQs.length; i++) {
+        const q = sessionQs[i];
+        const ans = answers[i];
+        if (q && ans && ans.trim() === (q.correct ?? '').trim()) totalCorrect++;
+      }
+      // Record attempt and apply cooldown logic
       recordMockAttempt({
         username,
         department: dept,
         gl,
-        score,
+        score: totalCorrect,
         total: sessionQs.length,
         startedAt,
         finishedAt: Date.now(),
       }).catch(() => {});
-      incMockAttempts(1).catch(() => {});
-      // Lock the session until unlock password is entered
-      setSessionLock(true).catch(() => {});
-      if (typeof window !== 'undefined') {
-        sessionStorage.setItem('mockCompleted', 'true');
-        sessionStorage.setItem('mockCompletedAt', new Date().toISOString());
+      const prevCount = await getMockAttemptsCounter(username).catch(() => attemptsCount);
+      const nextCount = (prevCount || 0) + 1;
+      await setMockAttemptsCounter(username, nextCount).catch(() => {});
+      setAttemptsCount(nextCount);
+      if (nextCount >= 5) {
+        const untilTs = Date.now() + 5 * 60 * 60 * 1000;
+        await setMockCooldownUntil(username, untilTs).catch(() => {});
+        setCooldownUntil(untilTs);
       }
       return;
     }
@@ -263,22 +276,7 @@ export default function MockExamPage() {
             onClick={() => {
               if (finished || sessionQs.length === 0) return;
               setFinished(true);
-              const username = typeof window !== 'undefined' ? (sessionStorage.getItem('traineeName') || 'anonymous') : 'anonymous';
-              recordMockAttempt({
-                username,
-                department: dept,
-                gl,
-                score,
-                total: sessionQs.length,
-                startedAt,
-                finishedAt: Date.now(),
-              }).catch(() => {});
-              incMockAttempts(1).catch(() => {});
-              setSessionLock(true).catch(() => {});
-              if (typeof window !== 'undefined') {
-                sessionStorage.setItem('mockCompleted', 'true');
-                sessionStorage.setItem('mockCompletedAt', new Date().toISOString());
-              }
+              // Submit handled via Next button when reaching end; keep minimal here
             }}
           >Submit</button>
           <TraineeNameHeader />
@@ -362,7 +360,7 @@ export default function MockExamPage() {
             {current?.type === 'TF' && (
               <div className="flex gap-3">
                 <button
-                  className={`rounded px-3 py-1 ${selected === 'True' ? 'bg-blue-700 text-white' : 'bg-blue-600 text-white'}`}
+                  className={`rounded px-3 py-1 ${selected === 'True' ? 'bg-red-700 text-white' : 'bg-red-600 text-white'}`}
                   onClick={() => {
                     setSelected('True');
                     setAttempts((prev) => {
@@ -374,7 +372,7 @@ export default function MockExamPage() {
                   }}
                 >True</button>
                 <button
-                  className={`rounded px-3 py-1 ${selected === 'False' ? 'bg-blue-700 text-white' : 'bg-blue-600 text-white'}`}
+                  className={`rounded px-3 py-1 ${selected === 'False' ? 'bg-red-700 text-white' : 'bg-red-600 text-white'}`}
                   onClick={() => {
                     setSelected('False');
                     setAttempts((prev) => {
@@ -390,23 +388,20 @@ export default function MockExamPage() {
             {!finished ? (
             <div className="mt-3 flex gap-3">
               <button className="rounded-full bg-green-600 px-5 py-2 text-white" onClick={submitAnswer}>Submit</button>
-              <button className="rounded-full bg-blue-700 px-5 py-2 text-white" onClick={prevQuestion}>Previous</button>
+              <button className="rounded-full bg-red-700 px-5 py-2 text-white" onClick={prevQuestion}>Previous</button>
               <button className="rounded-full bg-green-700 px-5 py-2 text-white" onClick={nextQuestion}>Next</button>
             </div>
             ) : (
               <div className="mt-3 space-y-2">
-                <div className="text-sm">Completed. Score: {score} / {sessionQs.length}</div>
+                <div className="text-sm">Completed. Score: {answers.filter((ans, i) => (sessionQs[i]?.correct ?? '') === ans).length} / {sessionQs.length}</div>
                 <p className="text-sm text-slate-700">Thanks for completing the mock exam. Review your results and return to dashboard.</p>
-                <Link prefetch={false} className="rounded bg-blue-700 px-3 py-1 text-white inline-block" href="/trainee/dashboard">Back to Dashboard</Link>
+                <Link prefetch={false} className="rounded bg-red-700 px-3 py-1 text-white inline-block" href="/trainee/dashboard">Back to Dashboard</Link>
                 <button className="rounded bg-slate-900 px-3 py-1 text-white block" onClick={startExam}>Restart Mock</button>
               </div>
             )}
             {feedback && (
               <div className="mt-3 space-y-2">
                 <p className="text-sm">{feedback}</p>
-                {current?.explanation && (
-                  <p className="text-sm text-slate-600">Explanation: {current.explanation}</p>
-                )}
               </div>
             )}
           </div>
@@ -423,7 +418,7 @@ export default function MockExamPage() {
                 return (
                   <button
                     key={`num-${idx}`}
-                    className={`${isCurrent ? 'bg-blue-600 text-white' : bg} border-2 border-gray-500 rounded-none text-sm w-10 h-10 flex items-center justify-center hover:bg-blue-50 ${hasQuestion ? '' : 'opacity-50 cursor-not-allowed'}`}
+                    className={`${isCurrent ? 'bg-red-600 text-white' : bg} border-2 border-gray-500 rounded-none text-sm w-10 h-10 flex items-center justify-center hover:bg-red-50 ${hasQuestion ? '' : 'opacity-50 cursor-not-allowed'}`}
                     onClick={() => { if (!hasQuestion) return; setCurrentIdx(idx); setSelected(''); setFeedback(''); }}
                   >
                     {idx + 1}

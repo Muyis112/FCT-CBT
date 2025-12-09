@@ -364,7 +364,7 @@ function TraineeTrainingContent() {
           {current?.type === 'TF' && (
             <div className="flex gap-3">
               <button
-                className={`rounded px-3 py-1 ${selected === 'True' ? 'bg-blue-700 text-white' : 'bg-blue-600 text-white'}`}
+                className={`rounded px-3 py-1 ${selected === 'True' ? 'bg-red-700 text-white' : 'bg-red-600 text-white'}`}
                 onClick={() => {
                   setSelected('True');
                   setAttempts((prev) => {
@@ -376,7 +376,7 @@ function TraineeTrainingContent() {
                 }}
               >True</button>
               <button
-                className={`rounded px-3 py-1 ${selected === 'False' ? 'bg-blue-700 text-white' : 'bg-blue-600 text-white'}`}
+                className={`rounded px-3 py-1 ${selected === 'False' ? 'bg-red-700 text-white' : 'bg-red-600 text-white'}`}
                 onClick={() => {
                   setSelected('False');
                   setAttempts((prev) => {
@@ -399,7 +399,7 @@ function TraineeTrainingContent() {
           <div className="mt-3 space-y-2">
             <div className="text-sm">Completed. Score: {score} / {sessionQs.length}</div>
             <p className="text-sm text-slate-700">Great effort! Keep practicing — you’re getting closer to acing the mock exam. Believe in yourself and start your mock when ready.</p>
-            <Link prefetch={false} className="rounded bg-blue-700 px-3 py-1 text-white inline-block" href="/trainee/mock">Start Mock Exam</Link>
+            <Link prefetch={false} className="rounded bg-red-700 px-3 py-1 text-white inline-block" href="/trainee/mock">Start Mock Exam</Link>
             <button className="rounded bg-slate-900 px-3 py-1 text-white block" onClick={startSession}>Restart</button>
           </div>
           )}
@@ -425,7 +425,7 @@ function TraineeTrainingContent() {
               return (
                 <button
                   key={`num-${idx}`}
-                  className={`${isCurrent ? 'bg-blue-600 text-white' : bg} border-2 border-gray-500 rounded-none text-sm w-10 h-10 flex items-center justify-center hover:bg-blue-50 ${hasQuestion ? '' : 'opacity-50 cursor-not-allowed'}`}
+                  className={`${isCurrent ? 'bg-red-600 text-white' : bg} border-2 border-gray-500 rounded-none text-sm w-10 h-10 flex items-center justify-center hover:bg-red-50 ${hasQuestion ? '' : 'opacity-50 cursor-not-allowed'}`}
                   onClick={() => {
                     if (!hasQuestion) return;
                     setCurrentIdx(idx); setSelected(''); setFeedback('');

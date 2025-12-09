@@ -34,7 +34,7 @@ export default function Home() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center p-6">
       <div className="w-full max-w-xl rounded-lg border bg-white shadow">
-        <div className="brand-header p-4 text-white font-semibold text-center">FCTA-CBT TRAINING — 2025</div>
+        <div className="brand-header p-4 text-white font-semibold text-center">FCTA-CBT TRAINING — 2025/2026</div>
         <div className="p-6 space-y-4">
           {activated === null ? (
             <p className="text-sm text-slate-600">Loading...</p>

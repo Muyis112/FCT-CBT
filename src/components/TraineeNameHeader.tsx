@@ -38,7 +38,7 @@ export default function TraineeNameHeader({ className = '' }: { className?: stri
             value={input}
             onChange={(e) => setInput(e.target.value)}
           />
-          <button className="rounded bg-blue-600 px-2 py-1 text-white" onClick={save}>Save</button>
+          <button className="rounded bg-red-600 px-2 py-1 text-white" onClick={save}>Save</button>
         </span>
       )}
     </div>

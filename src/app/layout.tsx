@@ -5,13 +5,13 @@ import { PWARegistry } from '@/components/PWARegistry';
 import DevConsoleNoiseFilter from '@/components/DevConsoleNoiseFilter';
 
 export const metadata: Metadata = {
-  title: 'FCTA-CBT TRAINING — 2025',
+  title: 'FCTA-CBT TRAINING — 2025/2026',
   description: 'Offline CBT Training & Assessment System',
   applicationName: 'FCTA-CBT TRAINING',
   manifest: '/manifest.webmanifest',
 };
 export const viewport: Viewport = {
-  themeColor: '#89CFF0',
+  themeColor: '#B91C1C',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

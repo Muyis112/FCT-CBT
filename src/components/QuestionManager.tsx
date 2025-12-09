@@ -768,26 +768,26 @@ export default function QuestionManager(): JSX.Element {
           <button onClick={importFinancialDataset} disabled={busy} className="rounded-md bg-green-700 px-3 py-2 text-white hover:bg-green-800">Import Financial Regulations (GL 8–13)</button>
           <button onClick={importFinancialDatasetGL1314} disabled={busy} className="rounded-md bg-green-700 px-3 py-2 text-white hover:bg-green-800">Import Financial Regulations (GL 13–14)</button>
           <button onClick={importFinancialDatasetGL1516} disabled={busy} className="rounded-md bg-green-700 px-3 py-2 text-white hover:bg-green-800">Import Financial Regulations (GL 15–16)</button>
-          <button onClick={importPSRGL7to9} disabled={busy} className="rounded-md bg-blue-700 px-3 py-2 text-white hover:bg-blue-800">Import Public Service Rules (GL 7–9)</button>
-          <button onClick={importPSRGL10} disabled={busy} className="rounded-md bg-blue-700 px-3 py-2 text-white hover:bg-blue-800">Import Public Service Rules (GL 10)</button>
-<button onClick={importPSRGL12} disabled={busy} className="rounded-md bg-blue-700 px-3 py-2 text-white hover:bg-blue-800">Import Public Service Rules (GL 12)</button>
-<button onClick={importPSRGL13} disabled={busy} className="rounded-md bg-blue-700 px-3 py-2 text-white hover:bg-blue-800">Import Public Service Rules (GL 13)</button>
-<button onClick={importPSRGL14} disabled={busy} className="rounded-md bg-blue-700 px-3 py-2 text-white hover:bg-blue-800">Import Public Service Rules (GL 14)</button>
-<button onClick={importPSRGL15} disabled={busy} className="rounded-md bg-blue-700 px-3 py-2 text-white hover:bg-blue-800">Import Public Service Rules (GL 15)</button>
-<button onClick={importPSRGL16} disabled={busy} className="rounded-md bg-blue-700 px-3 py-2 text-white hover:bg-blue-800">Import Public Service Rules (GL 16)</button>
-          <button onClick={importEducationGL07} disabled={busy} className="rounded-md bg-blue-700 px-3 py-2 text-white hover:bg-blue-800">Import Education (GL 07)</button>
-          <button onClick={importEducationGL10} disabled={busy} className="rounded-md bg-blue-700 px-3 py-2 text-white hover:bg-blue-800">Import Education (GL 10)</button>
-          <button onClick={importEducationGL12} disabled={busy} className="rounded-md bg-blue-700 px-3 py-2 text-white hover:bg-blue-800">Import Education (GL 12)</button>
-          <button onClick={importEducationGL15} disabled={busy} className="rounded-md bg-blue-700 px-3 py-2 text-white hover:bg-blue-800">Import Education (GL 15)</button>
-          <button onClick={importEducationGL16} disabled={busy} className="rounded-md bg-blue-700 px-3 py-2 text-white hover:bg-blue-800">Import Education (GL 16)</button>
-              <button onClick={importGeneralKnowledgeGL7} disabled={busy} className="rounded-md bg-blue-700 px-3 py-2 text-white hover:bg-blue-800">Import General Knowledge & Current Affairs (GL 7)</button>
-              <button onClick={importGeneralKnowledgeGL8} disabled={busy} className="rounded-md bg-blue-700 px-3 py-2 text-white hover:bg-blue-800">Import General Knowledge & Current Affairs (GL 8)</button>
-              <button onClick={importGeneralKnowledgeGL9} disabled={busy} className="rounded-md bg-blue-700 px-3 py-2 text-white hover:bg-blue-800">Import General Knowledge & Current Affairs (GL 9)</button>
-              <button onClick={importGeneralKnowledgeGL10} disabled={busy} className="rounded-md bg-blue-700 px-3 py-2 text-white hover:bg-blue-800">Import General Knowledge & Current Affairs (GL 10)</button>
-              <button onClick={importGeneralKnowledgeGL13} disabled={busy} className="rounded-md bg-blue-700 px-3 py-2 text-white hover:bg-blue-800">Import General Knowledge & Current Affairs (GL 13)</button>
-              <button onClick={importGeneralKnowledgeGL14} disabled={busy} className="rounded-md bg-blue-700 px-3 py-2 text-white hover:bg-blue-800">Import General Knowledge & Current Affairs (GL 14)</button>
-              <button onClick={importGeneralKnowledgeGL15} disabled={busy} className="rounded-md bg-blue-700 px-3 py-2 text-white hover:bg-blue-800">Import General Knowledge & Current Affairs (GL 15)</button>
-              <button onClick={importGeneralKnowledgeGL16} disabled={busy} className="rounded-md bg-blue-700 px-3 py-2 text-white hover:bg-blue-800">Import General Knowledge & Current Affairs (GL 16)</button>
+          <button onClick={importPSRGL7to9} disabled={busy} className="rounded-md bg-red-700 px-3 py-2 text-white hover:bg-red-800">Import Public Service Rules (GL 7–9)</button>
+          <button onClick={importPSRGL10} disabled={busy} className="rounded-md bg-red-700 px-3 py-2 text-white hover:bg-red-800">Import Public Service Rules (GL 10)</button>
+<button onClick={importPSRGL12} disabled={busy} className="rounded-md bg-red-700 px-3 py-2 text-white hover:bg-red-800">Import Public Service Rules (GL 12)</button>
+<button onClick={importPSRGL13} disabled={busy} className="rounded-md bg-red-700 px-3 py-2 text-white hover:bg-red-800">Import Public Service Rules (GL 13)</button>
+<button onClick={importPSRGL14} disabled={busy} className="rounded-md bg-red-700 px-3 py-2 text-white hover:bg-red-800">Import Public Service Rules (GL 14)</button>
+<button onClick={importPSRGL15} disabled={busy} className="rounded-md bg-red-700 px-3 py-2 text-white hover:bg-red-800">Import Public Service Rules (GL 15)</button>
+<button onClick={importPSRGL16} disabled={busy} className="rounded-md bg-red-700 px-3 py-2 text-white hover:bg-red-800">Import Public Service Rules (GL 16)</button>
+          <button onClick={importEducationGL07} disabled={busy} className="rounded-md bg-red-700 px-3 py-2 text-white hover:bg-red-800">Import Education (GL 07)</button>
+          <button onClick={importEducationGL10} disabled={busy} className="rounded-md bg-red-700 px-3 py-2 text-white hover:bg-red-800">Import Education (GL 10)</button>
+          <button onClick={importEducationGL12} disabled={busy} className="rounded-md bg-red-700 px-3 py-2 text-white hover:bg-red-800">Import Education (GL 12)</button>
+          <button onClick={importEducationGL15} disabled={busy} className="rounded-md bg-red-700 px-3 py-2 text-white hover:bg-red-800">Import Education (GL 15)</button>
+          <button onClick={importEducationGL16} disabled={busy} className="rounded-md bg-red-700 px-3 py-2 text-white hover:bg-red-800">Import Education (GL 16)</button>
+              <button onClick={importGeneralKnowledgeGL7} disabled={busy} className="rounded-md bg-red-700 px-3 py-2 text-white hover:bg-red-800">Import General Knowledge & Current Affairs (GL 7)</button>
+              <button onClick={importGeneralKnowledgeGL8} disabled={busy} className="rounded-md bg-red-700 px-3 py-2 text-white hover:bg-red-800">Import General Knowledge & Current Affairs (GL 8)</button>
+              <button onClick={importGeneralKnowledgeGL9} disabled={busy} className="rounded-md bg-red-700 px-3 py-2 text-white hover:bg-red-800">Import General Knowledge & Current Affairs (GL 9)</button>
+              <button onClick={importGeneralKnowledgeGL10} disabled={busy} className="rounded-md bg-red-700 px-3 py-2 text-white hover:bg-red-800">Import General Knowledge & Current Affairs (GL 10)</button>
+              <button onClick={importGeneralKnowledgeGL13} disabled={busy} className="rounded-md bg-red-700 px-3 py-2 text-white hover:bg-red-800">Import General Knowledge & Current Affairs (GL 13)</button>
+              <button onClick={importGeneralKnowledgeGL14} disabled={busy} className="rounded-md bg-red-700 px-3 py-2 text-white hover:bg-red-800">Import General Knowledge & Current Affairs (GL 14)</button>
+              <button onClick={importGeneralKnowledgeGL15} disabled={busy} className="rounded-md bg-red-700 px-3 py-2 text-white hover:bg-red-800">Import General Knowledge & Current Affairs (GL 15)</button>
+              <button onClick={importGeneralKnowledgeGL16} disabled={busy} className="rounded-md bg-red-700 px-3 py-2 text-white hover:bg-red-800">Import General Knowledge & Current Affairs (GL 16)</button>
         </div>
         <p className="mt-2 text-sm text-gray-600">CSV headers supported: <code className="font-mono">department, glMin, glMax, type, text, options, correct, explanation</code>. Options can be pipe- or comma-separated.</p>
         <p className="mt-1 text-sm text-gray-600">DOCX/PDF expected format: blocks like <code>Q: ...</code>, options <code>A) ... B) ... C) ... D) ...</code>, followed by <code>Answer: A</code> and optional <code>Explanation: ...</code>. If not present, defaults above are applied.</p>
@@ -854,7 +854,7 @@ export default function QuestionManager(): JSX.Element {
           </div>
         </div>
         <div className="mt-3">
-          <button onClick={addManual} disabled={busy} className="rounded-md bg-blue-600 px-3 py-2 text-white hover:bg-blue-700">Add Question</button>
+          <button onClick={addManual} disabled={busy} className="rounded-md bg-red-600 px-3 py-2 text-white hover:bg-red-700">Add Question</button>
         </div>
       </section>
 

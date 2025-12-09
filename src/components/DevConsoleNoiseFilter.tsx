@@ -128,6 +128,28 @@ export default function DevConsoleNoiseFilter() {
     window.addEventListener("error", errorListener, true);
     window.addEventListener("unhandledrejection", rejectionListener, true);
 
+    // Hide noisy Next.js dev overlay elements that surface aborted fetch logs in IDE webviews
+    const hideOverlay = () => {
+      try {
+        const selectors = [
+          '[data-nextjs-react-dev-overlay-root]',
+          '#nextjs__container',
+          '.nextjs-dev-overlay',
+        ];
+        for (const sel of selectors) {
+          const nodes = document.querySelectorAll(sel);
+          nodes.forEach((node) => {
+            (node as HTMLElement).style.display = 'none';
+          });
+        }
+      } catch {}
+    };
+    hideOverlay();
+    const mo = new MutationObserver(() => hideOverlay());
+    try {
+      mo.observe(document.documentElement, { childList: true, subtree: true });
+    } catch {}
+
     return () => {
       console.error = originalError;
       console.warn = originalWarn;
@@ -136,6 +158,7 @@ export default function DevConsoleNoiseFilter() {
       console.debug = originalDebug;
       window.removeEventListener("error", errorListener, true);
       window.removeEventListener("unhandledrejection", rejectionListener, true);
+      try { mo.disconnect(); } catch {}
     };
   }, []);
 
